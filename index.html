@@ -3,7 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>熊野鼓動 KumanoGroove</title>
+<title>熊野鼓動 KumanoGroove — Music &amp; Culture from Kumano, Japan</title>
+<meta name="description" content="三重・熊野から、音と食と人のうねりを。DJ・ライブ、マルシェ出店、セッション・音源制作、イベント共同開催。KUMANO groove（熊野鼓動）公式サイト。">
+<link rel="canonical" href="https://kumanogroove.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KumanoGroove">
+<meta property="og:title" content="熊野鼓動 KumanoGroove">
+<meta property="og:description" content="三重・熊野から、音と食と人のうねりを。Music &amp; culture from Kumano, Japan.">
+<meta property="og:image" content="https://kumanogroove.pages.dev/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://kumanogroove.pages.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Zen+Old+Mincho:wght@400;500&family=Noto+Sans+JP:wght@200;300;400&display=swap">
@@ -55,6 +68,10 @@
   .topbar nav{display:flex;flex-wrap:wrap;gap:2px 20px;}
   .topbar nav a{text-decoration:none;font-size:.74rem;letter-spacing:.18em;color:var(--soft);}
   .topbar nav a:hover{color:var(--gold);}
+  .sns{display:flex;gap:16px;}
+  .sns a{text-decoration:none;font-size:.74rem;letter-spacing:.14em;color:var(--cream);white-space:nowrap;}
+  .sns a::after{content:"\2197";font-size:.62rem;margin-left:3px;opacity:.45;}
+  .sns a:hover{color:var(--gold);}
   .langs{display:flex;gap:9px;}
   .langs button{
     background:none;border:0;padding:2px 0;cursor:pointer;
@@ -193,7 +210,6 @@
   footer img{width:36px;height:36px;opacity:.85;}
   footer p{margin:0;font-size:.74rem;letter-spacing:.14em;color:var(--soft);line-height:2.1;}
 </style>
-
 </head>
 <body>
 <div class="topbar">
@@ -205,12 +221,16 @@
     <div class="barright">
       <nav>
         <a href="#about" data-i="nav.about">活動</a>
-        <a href="#youtube">YouTube</a>
+        <a href="#youtube" data-i="nav.yt">番組</a>
         <a href="#members" data-i="nav.members">メンバー</a>
         <a href="#booking" data-i="nav.booking">出演のご依頼</a>
         <a href="#support" data-i="nav.support">応援</a>
         <a href="#contact" data-i="nav.contact">連絡先</a>
       </nav>
+      <div class="sns">
+        <a href="https://www.instagram.com/kumanogroove/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@KumanoGroove" target="_blank" rel="noopener">YouTube</a>
+      </div>
       <div class="langs" role="group" aria-label="Language">
         <button type="button" data-l="ja" aria-current="true">日本語</button>
         <button type="button" data-l="en" aria-current="false">EN</button>
@@ -401,7 +421,7 @@
 const T = {
   ja:{},
   en:{
-    "nav.about":"About","nav.booking":"Booking","nav.members":"Members","nav.support":"Support","nav.contact":"Contact",
+    "nav.about":"About","nav.yt":"Channel","nav.booking":"Booking","nav.members":"Members","nav.support":"Support","nav.contact":"Contact",
     "hero.line":"The wave that rises<br>when people meet.",
     "hero.meta":"Kumano, Mie, Japan ／ Music・Food・Art",
     "about.h":"We make sound in Kumano.",
@@ -433,7 +453,7 @@ const T = {
     "contact.p":"A direct message on Instagram, or a comment on YouTube."
   },
   fr:{
-    "nav.about":"Projet","nav.booking":"Nous inviter","nav.members":"Membres","nav.support":"Soutien","nav.contact":"Contact",
+    "nav.about":"Projet","nav.yt":"Chaîne","nav.booking":"Nous inviter","nav.members":"Membres","nav.support":"Soutien","nav.contact":"Contact",
     "hero.line":"L'onde qui naît<br>quand les gens se rencontrent.",
     "hero.meta":"Kumano, Mie, Japon ／ Musique・Cuisine・Art",
     "about.h":"Nous faisons résonner Kumano.",
@@ -465,7 +485,7 @@ const T = {
     "contact.p":"Un message privé sur Instagram, ou un commentaire sur YouTube."
   },
   es:{
-    "nav.about":"Proyecto","nav.booking":"Contrataciones","nav.members":"Miembros","nav.support":"Apoyo","nav.contact":"Contacto",
+    "nav.about":"Proyecto","nav.yt":"Canal","nav.booking":"Contrataciones","nav.members":"Miembros","nav.support":"Apoyo","nav.contact":"Contacto",
     "hero.line":"La ola que nace<br>cuando las personas se encuentran.",
     "hero.meta":"Kumano, Mie, Japón ／ Música・Comida・Arte",
     "about.h":"Hacemos sonar Kumano.",
@@ -497,7 +517,7 @@ const T = {
     "contact.p":"Un mensaje directo en Instagram o un comentario en YouTube."
   },
   pt:{
-    "nav.about":"Projeto","nav.booking":"Contratação","nav.members":"Membros","nav.support":"Apoio","nav.contact":"Contato",
+    "nav.about":"Projeto","nav.yt":"Canal","nav.booking":"Contratação","nav.members":"Membros","nav.support":"Apoio","nav.contact":"Contato",
     "hero.line":"A onda que nasce<br>quando as pessoas se encontram.",
     "hero.meta":"Kumano, Mie, Japão ／ Música・Comida・Arte",
     "about.h":"Fazemos soar Kumano.",
