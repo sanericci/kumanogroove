@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>熊野鼓動 KumanoGroove</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Zen+Old+Mincho:wght@400;500&family=Noto+Sans+JP:wght@200;300;400&display=swap">
+<style>
+  :root{
+    --ground:#0e1114;
+    --ground-2:#141820;
+    --cream:#e9e6dd;
+    --soft:#8d887e;
+    --rule:rgba(233,230,221,.14);
+    --moss:#8aa37c;
+    --gold:#c9a24a;
+    --shu:#c0452e;
+
+    --mincho:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif;
+    --sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+    --latin:"Cormorant Garamond",Georgia,serif;
+    --heading:var(--latin);
+    --measure:32rem;
+  }
+  body.lang-ja{--heading:var(--mincho);}
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--ground);color:var(--cream);
+    font-family:var(--sans);font-weight:300;font-size:15px;line-height:2.05;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offset:4px;}
+
+  .wrap{max-width:1060px;margin:0 auto;padding-inline:26px;}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(14,17,20,.88);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--rule);
+  }
+  .topbar .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:10px 24px;flex-wrap:wrap;padding-block:12px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand img{width:24px;height:24px;}
+  .brand span{font-family:var(--mincho);letter-spacing:.26em;font-size:.95rem;}
+  .barright{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;}
+  .topbar nav{display:flex;flex-wrap:wrap;gap:2px 20px;}
+  .topbar nav a{text-decoration:none;font-size:.74rem;letter-spacing:.18em;color:var(--soft);}
+  .topbar nav a:hover{color:var(--gold);}
+  .langs{display:flex;gap:9px;}
+  .langs button{
+    background:none;border:0;padding:2px 0;cursor:pointer;
+    font-family:var(--latin);font-size:.8rem;letter-spacing:.16em;
+    color:var(--soft);
+  }
+  .langs button[aria-current="true"]{color:var(--cream);border-bottom:1px solid var(--gold);}
+  .langs button:hover{color:var(--cream);}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;isolation:isolate;}
+  .hero > img{width:100%;height:clamp(440px,78vh,660px);object-fit:cover;object-position:50% 38%;opacity:.5;}
+  .hero .veil{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(14,17,20,.55) 0%,rgba(14,17,20,.22) 40%,rgba(14,17,20,.95) 100%);
+  }
+  .hero .inner{position:absolute;inset:0;display:flex;align-items:center;}
+  .hero .inner > .wrap{width:100%;}
+  .kanji{font-family:var(--mincho);font-weight:500;font-size:clamp(1.5rem,5vw,2.3rem);letter-spacing:.4em;margin:0 0 20px;color:var(--cream);}
+  h1{
+    margin:0;font-family:var(--latin);font-weight:300;
+    font-size:clamp(2.6rem,10.5vw,5.2rem);line-height:1.02;
+    letter-spacing:.22em;
+  }
+  .hero .jp{
+    margin:28px 0 0;font-family:var(--heading);
+    font-size:clamp(1.02rem,4.2vw,1.45rem);line-height:1.95;letter-spacing:.1em;
+    max-width:22rem;
+  }
+  .hero .meta{margin:30px 0 0;font-size:.72rem;letter-spacing:.2em;color:var(--soft);line-height:2.2;}
+
+  /* ---------- sections ---------- */
+  section{padding-block:84px;border-top:1px solid var(--rule);}
+  .eyebrow{
+    font-family:var(--latin);font-size:.82rem;letter-spacing:.42em;
+    text-transform:uppercase;color:var(--soft);margin:0 0 20px;
+  }
+  h2{
+    font-family:var(--heading);font-weight:400;
+    font-size:clamp(1.35rem,4.4vw,1.85rem);letter-spacing:.1em;
+    line-height:1.85;margin:0 0 28px;text-wrap:balance;
+  }
+  h3{font-family:var(--heading);font-weight:400;font-size:1.05rem;letter-spacing:.1em;margin:0 0 10px;}
+  p{max-width:var(--measure);}
+  .prose p{margin:0 0 1.55em;}
+  .prose p:last-child{margin-bottom:0;}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;}
+  .split img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+  .split img.tall{aspect-ratio:3/4;}
+  @media (max-width:780px){
+    .split{grid-template-columns:1fr;gap:34px;}
+  }
+
+  .mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:46px;}
+  .mosaic figure{margin:0;}
+  .mosaic img{width:100%;aspect-ratio:3/4;object-fit:cover;}
+  .mosaic figcaption{
+    font-family:var(--heading);font-size:.78rem;letter-spacing:.28em;
+    color:var(--soft);margin-top:11px;
+  }
+  @media (max-width:620px){
+    .mosaic{grid-template-columns:1fr 1fr;}
+  }
+
+  /* ---------- やっていること ---------- */
+  .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:8px;}
+  @media (max-width:880px){.acts{grid-template-columns:repeat(2,1fr);gap:30px;}}
+  .acts figure{margin:0;}
+  .acts img{width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:18px;}
+  .acts h3{margin-bottom:6px;}
+  .acts p{font-size:.9rem;line-height:1.95;color:var(--soft);margin:0;}
+
+  /* ---------- 引用の帯 ---------- */
+  .band{position:relative;isolation:isolate;border-top:1px solid var(--rule);}
+  .band img.bg{width:100%;height:clamp(320px,50vh,440px);object-fit:cover;opacity:.55;filter:brightness(.72) saturate(.9);}
+  .band::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse 62% 78% at 50% 50%, rgba(14,17,20,.90) 0%, rgba(14,17,20,.62) 48%, rgba(14,17,20,.28) 100%);}
+  .band .inner{
+    position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:26px;
+  }
+  .band .mark{width:50px;height:50px;margin-bottom:22px;opacity:.95;}
+  .band blockquote{
+    margin:0;font-family:var(--heading);
+    font-size:clamp(1.28rem,5vw,1.9rem);line-height:2;letter-spacing:.14em;
+  }
+  .band .src{margin:20px 0 0;font-size:.78rem;letter-spacing:.12em;opacity:.82;}
+
+  /* ---------- メンバー ---------- */
+  .members{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:38px;}
+  .members figure{margin:0;}
+  .members img{width:100%;aspect-ratio:3/4;object-fit:cover;margin-bottom:16px;}
+  .members .name{font-family:var(--latin);font-size:1.18rem;letter-spacing:.2em;display:block;color:var(--gold);}
+  .members .real{font-size:.76rem;letter-spacing:.1em;color:var(--soft);display:block;margin-top:4px;}
+  .members .job{font-size:.8rem;letter-spacing:.06em;color:var(--moss);display:block;margin-top:9px;}
+  .members .role{font-size:.85rem;line-height:1.95;display:block;margin-top:7px;opacity:.9;}
+  .members .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;}
+  .members .links a{font-size:.74rem;letter-spacing:.1em;color:var(--soft);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:3px;transition:color .2s,border-color .2s;}
+  .members .links a:hover{color:var(--cream);border-color:var(--cream);}
+  @media (max-width:680px){.members{grid-template-columns:1fr;gap:38px;}}
+
+  /* ---------- ボタン ---------- */
+  .cta{
+    display:inline-block;margin-top:30px;border:1px solid var(--rule);
+    padding:13px 30px;font-size:.85rem;letter-spacing:.16em;text-decoration:none;
+  }
+  .cta:hover{border-color:var(--gold);color:var(--gold);}
+
+  /* ---------- 応援 ---------- */
+  ul.plain{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;}
+  ul.plain li{padding-left:22px;position:relative;line-height:1.95;}
+  ul.plain li::before{
+    content:"";position:absolute;left:0;top:.95em;width:11px;height:1px;background:var(--shu);
+  }
+  .note,.prose .note{margin-top:26px;font-size:.88rem;color:var(--soft);}
+
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px;}
+  .strip img{width:100%;aspect-ratio:4/5;object-fit:cover;}
+  @media (max-width:560px){
+    .strip{grid-template-columns:1fr 1fr;}
+    .strip img:last-child{display:none;}
+  }
+
+  /* ---------- 連絡 ---------- */
+  .contact{background:var(--ground-2);}
+  .channels{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;padding:0;list-style:none;}
+  .channels a{
+    display:inline-block;border:1px solid var(--rule);padding:13px 26px;
+    font-size:.85rem;letter-spacing:.14em;text-decoration:none;
+  }
+  .channels a:hover{border-color:var(--gold);color:var(--gold);}
+
+  footer{border-top:1px solid var(--rule);padding-block:42px 58px;}
+  footer .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+  footer img{width:36px;height:36px;opacity:.85;}
+  footer p{margin:0;font-size:.74rem;letter-spacing:.14em;color:var(--soft);line-height:2.1;}
+</style>
+
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <img src="img/mandala.png" alt="">
+      <span>熊野鼓動</span>
+    </div>
+    <div class="barright">
+      <nav>
+        <a href="#about" data-i="nav.about">活動</a>
+        <a href="#youtube">YouTube</a>
+        <a href="#members" data-i="nav.members">メンバー</a>
+        <a href="#booking" data-i="nav.booking">出演のご依頼</a>
+        <a href="#support" data-i="nav.support">応援</a>
+        <a href="#contact" data-i="nav.contact">連絡先</a>
+      </nav>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-l="ja" aria-current="true">日本語</button>
+        <button type="button" data-l="en" aria-current="false">EN</button>
+        <button type="button" data-l="fr" aria-current="false">FR</button>
+        <button type="button" data-l="es" aria-current="false">ES</button>
+        <button type="button" data-l="pt" aria-current="false">PT</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <img src="img/kodo.jpg" alt="杉木立の石畳に陽が差し込む熊野古道">
+  <div class="veil"></div>
+  <div class="inner">
+    <div class="wrap">
+      <p class="kanji">熊野鼓動</p>
+      <h1>Kumano<br>Groove</h1>
+      <p class="jp" data-i="hero.line">人と人が出会うときに<br>生まれる、うねり。</p>
+      <p class="meta" data-i="hero.meta">三重県・熊野 ／ 音楽・食・アート</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+      <div class="split">
+        <div class="prose">
+          <p class="eyebrow">About</p>
+          <h2 data-i="about.h">熊野で、音を鳴らしています。</h2>
+          <p data-i="about.p1">山と海と川にかこまれた熊野で、DJ とライブをやっています。古民家でも、マルシェでも、海辺でも。</p>
+          <p data-i="about.p2">音楽だけではありません。料理をつくる人、絵を描く人、踊る人。ジャンルを問わず、おもしろがってくれる人と一緒にやっています。</p>
+          <p data-i="about.p3">人と人が出会うと、その場にうねりが生まれる。わたしたちはそれを groove と呼んでいます。</p>
+        </div>
+        <img src="img/about-fes.jpg" alt="木造のステージの前に人が集まる野外イベント（イメージ）">
+      </div>
+      <div class="mosaic">
+        <figure><img src="img/kawa-green.jpg" alt="岩肌の上をエメラルド色に湛える熊野の川"></figure>
+        <figure><img src="img/kushimoto.jpg" alt="串本の海"></figure>
+        <figure><img src="img/hana-no-iwaya.jpg" alt="注連縄が張られた巨岩の磐座" style="object-position:50% 38%;"></figure>
+        <figure><img src="img/corn.jpg" alt="とれたてのとうもろこし"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow" data-i="act.eyebrow">What we do</p>
+      <h2 data-i="act.h">やっていること</h2>
+      <div class="acts">
+        <figure>
+          <img src="img/live-street.jpg" alt="街角のステージでマイクを握って歌う LUMIKO IMAI">
+          <h3 data-i="act1.t">DJ・ライブ</h3>
+          <p data-i="act1.d">イベントやパーティーで、その場に合わせて音を鳴らします。</p>
+        </figure>
+        <figure>
+          <img src="img/tacos.jpg" alt="屋台でうちわを手に笑う SEAHOOD" style="object-position:64% 38%;">
+          <h3 data-i="act2.t">マルシェ出店</h3>
+          <p data-i="act2.d">屋台と音で、市場の空気をつくります。</p>
+        </figure>
+        <figure>
+          <img src="img/studio-night.jpg" alt="青い光のなかに並ぶノートパソコンとコントローラー">
+          <h3 data-i="act3.t">セッション・音源制作</h3>
+          <p data-i="act3.d">出会った人と一緒に、その人の音をつくります。</p>
+        </figure>
+        <figure>
+          <img src="img/stage-garden.jpg" alt="青空の下、庭に組んだステージで音を出す人たち">
+          <h3 data-i="act4.t">イベント共同開催</h3>
+          <p data-i="act4.d">企画のところから、一緒に立ち上げます。</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <img class="bg" src="img/waves.jpg" alt="岩場に白く砕ける熊野灘のうねり">
+    <div class="inner">
+      <img class="mark" src="img/mandala.png" alt="">
+      <blockquote data-i="quote.q">あなたにとって<br>groove とは?</blockquote>
+      <p class="src" data-i="quote.src">出演してくれた人に、必ず投げかけている質問です。</p>
+    </div>
+  </div>
+
+  <section id="youtube">
+    <div class="wrap">
+      <div class="split wide">
+        <div class="prose">
+          <p class="eyebrow">YouTube</p>
+          <h2 data-i="yt.h">現場を、そのまま。</h2>
+          <p data-i="yt.p">イベントやパーティーでの DJ・ライブの映像、熊野で活躍しているアーティストへのインタビューやメンバーとのコラボレーションなどを YouTube にて公開しています。</p>
+          <a class="cta" href="https://www.youtube.com/@KumanoGroove" target="_blank" rel="noopener" data-i="yt.cta">チャンネルを見る</a>
+        </div>
+        <img src="img/yt-live.jpg" alt="逆光の会場で、DJとマイクを持つ歌い手が並ぶ">
+      </div>
+    </div>
+  </section>
+
+  <section id="members">
+    <div class="wrap">
+      <p class="eyebrow">Members</p>
+      <h2 data-i="members.h">メンバー</h2>
+      <div class="members">
+        <figure>
+          <img src="img/member-seahood.jpg" alt="魚を捌きながら笑う SEAHOOD" style="object-position:48% 20%;">
+          <span class="name">SEAHOOD</span>
+          <span class="real">シーフッド ／ 石川 将太</span>
+          <span class="job" data-i="m.seahood.j">DJ、料理人</span>
+          <span class="role" data-i="m.seahood">音楽と食を通じて空間と人をつなぐ DJ。尾鷲市早田町地域おこし協力隊。KumanoGroove 代表。</span>
+          <span class="links"><a href="https://www.instagram.com/shota_seahood/" target="_blank" rel="noopener">Instagram</a></span>
+        </figure>
+        <figure>
+          <img src="img/member-lumiko.jpg" alt="帽子をかぶった LUMIKO IMAI の横顔" style="object-position:55% 36%;">
+          <span class="name">LUMIKO IMAI</span>
+          <span class="real">ルミコ イマイ ／ 今井 瑠美子</span>
+          <span class="job" data-i="m.lumiko.j">歌手兼作曲家</span>
+          <span class="role" data-i="m.lumiko">自然や土地の記憶からインスピレーションを受け、音楽を制作。Dcloud メンバー。</span>
+          <span class="links"><a href="https://www.instagram.com/allneedislove/" target="_blank" rel="noopener">Instagram</a><a href="https://dcloudmusic.pages.dev/" target="_blank" rel="noopener">Dcloud</a></span>
+        </figure>
+        <figure>
+          <img src="img/member-sanericci.jpg" alt="機材の前でプレイする sanericci" style="object-position:44% 38%;">
+          <span class="name">sanericci</span>
+          <span class="real">サネリッチ ／ 實方 裕一</span>
+          <span class="job" data-i="m.sanericci.j">DJ、PA、サウンドデザイナー</span>
+          <span class="role" data-i="m.sanericci">クラブ・ラウンジの DJ、ラジオの選曲・番組制作、PA、モバイル DJ と、25年以上にわたって現場の音を手がける。Dcloud メンバー。sanericci cafe 代表。</span>
+          <span class="links"><a href="https://www.instagram.com/sanericci/" target="_blank" rel="noopener">Instagram</a><a href="https://www.instagram.com/sanericci_cafe/" target="_blank" rel="noopener">sanericci cafe</a><a href="https://dcloudmusic.pages.dev/" target="_blank" rel="noopener">Dcloud</a></span>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <div class="wrap">
+      <div class="split wide">
+        <div class="prose">
+          <p class="eyebrow">Booking</p>
+          <h2 data-i="book.h">呼んでください。</h2>
+          <p data-i="book.p">熊野の内でも外でも、伺います。イベントでの DJ・ライブ、マルシェへの屋台出店、音源制作のコラボレーション、イベントの共同開催。どんな規模でも、まずは声をかけてください。</p>
+          <a class="cta" href="#contact" data-i="book.cta">相談する</a>
+        </div>
+        <img class="tall" src="img/kominka-wide.jpg" alt="古民家にミラーボールを吊り、床に光が散るライブ会場">
+      </div>
+    </div>
+  </section>
+
+  <section id="support">
+    <div class="wrap">
+      <div class="split wide">
+        <div class="prose">
+          <p class="eyebrow">Support</p>
+          <h2 data-i="sup.h">応援してくださる方へ</h2>
+          <p data-i="sup.p">熊野で、人・音楽・食・アートが交わる場をつくっています。この活動を続けていくために、応援してくださるスポンサー様を募っています。</p>
+          <ul class="plain">
+            <li data-i="sup.1">一緒にイベントをひらく</li>
+            <li data-i="sup.2">食材や商品を提供して、その回に参加する</li>
+            <li data-i="sup.3">場所を貸す</li>
+            <li data-i="sup.4">イベントに協賛する</li>
+          </ul>
+          <p class="note" data-i="sup.note">「まずは話を聞かせてください」で構いません。</p>
+        </div>
+        <img src="img/support-river.jpg" alt="熊野の川原に集まる人たち">
+      </div>
+      
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap prose">
+      <p class="eyebrow">Contact</p>
+      <h2 data-i="contact.h">連絡先</h2>
+      <p data-i="contact.p">Instagram のダイレクトメッセージ、または YouTube のコメントからどうぞ。</p>
+      <ul class="channels">
+        <li><a href="https://www.instagram.com/kumanogroove/" target="_blank" rel="noopener">Instagram ／ @kumanogroove</a></li>
+        <li><a href="https://www.youtube.com/@KumanoGroove" target="_blank" rel="noopener">YouTube ／ @KumanoGroove</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/mandala.png" alt="">
+    <p>熊野鼓動 KumanoGroove — presented by sanericci cafe<br>Photo: KumanoGroove（一部イメージ）</p>
+  </div>
+</footer>
+
+<script>
+const T = {
+  ja:{},
+  en:{
+    "nav.about":"About","nav.booking":"Booking","nav.members":"Members","nav.support":"Support","nav.contact":"Contact",
+    "hero.line":"The wave that rises<br>when people meet.",
+    "hero.meta":"Kumano, Mie, Japan ／ Music・Food・Art",
+    "about.h":"We make sound in Kumano.",
+    "about.p1":"Kumano is held between mountains, rivers and the sea. We play here — in old farmhouses, at markets, down on the shore.",
+    "about.p2":"Not only musicians. Cooks, painters, dancers. Genre doesn't matter; curiosity does.",
+    "about.p3":"When people meet, a wave rises in the room. We call it groove.",
+    "act.eyebrow":"What we do","act.h":"What we do",
+    "act1.t":"DJ & live","act1.d":"We play events and parties, tuned to the room we're in.",
+    "act2.t":"Market stalls","act2.d":"A food stall and a sound system — we set the mood of the market.",
+    "act3.t":"Sessions & recording","act3.d":"We make music together with the people we meet.",
+    "act4.t":"Co-hosted events","act4.d":"We build events with you, starting from the idea.",
+    "quote.q":"What does groove<br>mean to you?",
+    "quote.src":"The question we put to everyone who appears with us.",
+    "book.h":"Invite us.",
+    "book.p":"Inside Kumano or far beyond it, we travel. A DJ set or a live show, a food stall at your market, a recording made together, an event built side by side. Whatever the scale, just say hello.",
+    "book.cta":"Get in touch",
+    "members.h":"Members",
+    "m.seahood.j":"DJ and chef","m.seahood":"A DJ who connects people and places through music and food. Regional revitalisation volunteer in Hayata, Owase. Representative of KumanoGroove.",
+    "m.lumiko.j":"Singer and composer","m.lumiko":"Writes music drawn from nature and the memory of a place. Member of Dcloud.",
+    "m.sanericci.j":"DJ, live sound, sound design","m.sanericci":"Over 25 years of sound on site: club and lounge DJ, radio programming and production, live sound, mobile DJ. Member of Dcloud. Runs sanericci cafe.",
+    "yt.h":"The room, as it was.",
+    "yt.p":"On YouTube: footage of DJ sets and live shows from events and parties, interviews with artists working here in Kumano, and collaborations with our own members.",
+    "yt.cta":"Watch the channel",
+    "sup.h":"If you'd like to support us",
+    "sup.p":"In Kumano we make places where people, music, food and art meet. To keep going, we are looking for sponsors willing to stand behind us.",
+    "sup.1":"Host an event with us","sup.2":"Send food or goods and join that episode","sup.3":"Lend us a space","sup.4":"Sponsor an event",
+    "sup.note":"“Tell me more first” is a perfectly good place to start.",
+    "contact.h":"Get in touch",
+    "contact.p":"A direct message on Instagram, or a comment on YouTube."
+  },
+  fr:{
+    "nav.about":"Projet","nav.booking":"Nous inviter","nav.members":"Membres","nav.support":"Soutien","nav.contact":"Contact",
+    "hero.line":"L'onde qui naît<br>quand les gens se rencontrent.",
+    "hero.meta":"Kumano, Mie, Japon ／ Musique・Cuisine・Art",
+    "about.h":"Nous faisons résonner Kumano.",
+    "about.p1":"Kumano tient entre les montagnes, les rivières et la mer. Nous y jouons : dans de vieilles maisons, sur les marchés, au bord de l'eau.",
+    "about.p2":"Pas seulement des musiciens. Des cuisiniers, des peintres, des danseurs. Le genre importe peu ; la curiosité, oui.",
+    "about.p3":"Quand les gens se rencontrent, une onde naît dans la pièce. Nous l'appelons groove.",
+    "act.eyebrow":"What we do","act.h":"Ce que nous faisons",
+    "act1.t":"DJ et concerts","act1.d":"Nous jouons lors d'événements et de fêtes, au diapason du lieu.",
+    "act2.t":"Marchés","act2.d":"Un stand et du son : nous donnons au marché son ambiance.",
+    "act3.t":"Sessions et enregistrement","act3.d":"Nous créons de la musique avec celles et ceux que nous rencontrons.",
+    "act4.t":"Événements co-organisés","act4.d":"Nous montons l'événement avec vous, dès l'idée.",
+    "quote.q":"Que signifie le groove<br>pour vous ?",
+    "quote.src":"La question que nous posons à chacun de celles et ceux qui participent.",
+    "book.h":"Invitez-nous.",
+    "book.p":"À Kumano ou bien au-delà, nous nous déplaçons. Un DJ set, un concert, un stand sur votre marché, un enregistrement en commun, un événement monté ensemble. Quelle que soit l'échelle, écrivez-nous.",
+    "book.cta":"Nous écrire",
+    "members.h":"Membres",
+    "m.seahood.j":"DJ et cuisinier","m.seahood":"Un DJ qui relie les lieux et les gens par la musique et la cuisine. Volontaire pour la revitalisation de Hayata, à Owase. Représentant de KumanoGroove.",
+    "m.lumiko.j":"Chanteuse et compositrice","m.lumiko":"Compose à partir de la nature et de la mémoire des lieux. Membre de Dcloud.",
+    "m.sanericci.j":"DJ, sonorisation, design sonore","m.sanericci":"Plus de 25 ans de son sur le terrain : DJ en club et en lounge, programmation et production radio, sonorisation, DJ mobile. Membre de Dcloud. À la tête de sanericci cafe.",
+    "yt.h":"Le lieu, tel quel.",
+    "yt.p":"Sur YouTube : des captations de DJ sets et de concerts pris sur le vif, des entretiens avec les artistes qui font vivre Kumano, et des collaborations avec nos membres.",
+    "yt.cta":"Voir la chaîne",
+    "sup.h":"Si vous souhaitez nous soutenir",
+    "sup.p":"À Kumano, nous créons des lieux où se croisent les gens, la musique, la cuisine et l'art. Pour continuer, nous cherchons des partenaires prêts à nous soutenir.",
+    "sup.1":"Organiser un événement avec nous","sup.2":"Offrir des produits et participer à l'épisode","sup.3":"Nous prêter un lieu","sup.4":"Parrainer un événement",
+    "sup.note":"« Racontez-moi d'abord » est un très bon début.",
+    "contact.h":"Nous contacter",
+    "contact.p":"Un message privé sur Instagram, ou un commentaire sur YouTube."
+  },
+  es:{
+    "nav.about":"Proyecto","nav.booking":"Contrataciones","nav.members":"Miembros","nav.support":"Apoyo","nav.contact":"Contacto",
+    "hero.line":"La ola que nace<br>cuando las personas se encuentran.",
+    "hero.meta":"Kumano, Mie, Japón ／ Música・Comida・Arte",
+    "about.h":"Hacemos sonar Kumano.",
+    "about.p1":"Kumano se sostiene entre montañas, ríos y mar. Aquí tocamos: en casas antiguas, en mercados, a la orilla del mar.",
+    "about.p2":"No solo músicos. Cocineros, pintores, bailarines. El género da igual; la curiosidad no.",
+    "about.p3":"Cuando las personas se encuentran, nace una ola en el lugar. La llamamos groove.",
+    "act.eyebrow":"What we do","act.h":"Lo que hacemos",
+    "act1.t":"DJ y directos","act1.d":"Tocamos en eventos y fiestas, al tono del lugar.",
+    "act2.t":"Mercados","act2.d":"Un puesto y sonido: creamos el ambiente del mercado.",
+    "act3.t":"Sesiones y grabación","act3.d":"Creamos música junto a quienes conocemos.",
+    "act4.t":"Eventos en conjunto","act4.d":"Montamos el evento contigo, desde la idea.",
+    "quote.q":"¿Qué significa el groove<br>para ti?",
+    "quote.src":"La pregunta que hacemos a cada persona que participa con nosotros.",
+    "book.h":"Invítanos.",
+    "book.p":"Dentro de Kumano o mucho más lejos, viajamos. Una sesión de DJ, un directo, un puesto en tu mercado, una grabación juntos, un evento creado a medias. Sea del tamaño que sea, escríbenos.",
+    "book.cta":"Escríbenos",
+    "members.h":"Miembros",
+    "m.seahood.j":"DJ y cocinero","m.seahood":"Un DJ que une lugares y personas a través de la música y la comida. Voluntario de revitalización regional en Hayata, Owase. Representante de KumanoGroove.",
+    "m.lumiko.j":"Cantante y compositora","m.lumiko":"Compone a partir de la naturaleza y la memoria de los lugares. Miembro de Dcloud.",
+    "m.sanericci.j":"DJ, sonido en directo, diseño sonoro","m.sanericci":"Más de 25 años de sonido en el terreno: DJ de club y lounge, selección y producción de radio, sonido en directo, DJ móvil. Miembro de Dcloud. Al frente de sanericci cafe.",
+    "yt.h":"El lugar, tal cual.",
+    "yt.p":"En YouTube: grabaciones de sesiones y directos de nuestros eventos, entrevistas con artistas que trabajan en Kumano y colaboraciones con nuestros miembros.",
+    "yt.cta":"Ver el canal",
+    "sup.h":"Si quieres apoyarnos",
+    "sup.p":"En Kumano creamos lugares donde se cruzan las personas, la música, la comida y el arte. Para seguir adelante, buscamos patrocinadores que quieran apoyarnos.",
+    "sup.1":"Organizar un evento con nosotros","sup.2":"Aportar productos y participar en ese episodio","sup.3":"Prestarnos un espacio","sup.4":"Patrocinar un evento",
+    "sup.note":"«Cuéntame más» es un buen comienzo.",
+    "contact.h":"Contacto",
+    "contact.p":"Un mensaje directo en Instagram o un comentario en YouTube."
+  },
+  pt:{
+    "nav.about":"Projeto","nav.booking":"Contratação","nav.members":"Membros","nav.support":"Apoio","nav.contact":"Contato",
+    "hero.line":"A onda que nasce<br>quando as pessoas se encontram.",
+    "hero.meta":"Kumano, Mie, Japão ／ Música・Comida・Arte",
+    "about.h":"Fazemos soar Kumano.",
+    "about.p1":"Kumano fica entre montanhas, rios e mar. É aqui que tocamos: em casas antigas, em feiras, à beira-mar.",
+    "about.p2":"Não só músicos. Cozinheiros, pintores, dançarinos. O gênero não importa; a curiosidade sim.",
+    "about.p3":"Quando as pessoas se encontram, nasce uma onda no lugar. Chamamos isso de groove.",
+    "act.eyebrow":"What we do","act.h":"O que fazemos",
+    "act1.t":"DJ e shows","act1.d":"Tocamos em eventos e festas, no tom do lugar.",
+    "act2.t":"Feiras","act2.d":"Uma barraca e som: criamos o clima da feira.",
+    "act3.t":"Sessões e gravação","act3.d":"Criamos música junto com quem encontramos.",
+    "act4.t":"Eventos em parceria","act4.d":"Montamos o evento com você, desde a ideia.",
+    "quote.q":"O que é groove<br>para você?",
+    "quote.src":"A pergunta que fazemos a cada pessoa que participa conosco.",
+    "book.h":"Convide-nos.",
+    "book.p":"Dentro de Kumano ou bem longe, nós vamos. Um DJ set, um show, uma barraca na sua feira, uma gravação junto, um evento criado a quatro mãos. Seja qual for o tamanho, fale com a gente.",
+    "book.cta":"Fale conosco",
+    "members.h":"Membros",
+    "m.seahood.j":"DJ e cozinheiro","m.seahood":"Um DJ que liga lugares e pessoas pela música e pela comida. Voluntário de revitalização regional em Hayata, Owase. Representante do KumanoGroove.",
+    "m.lumiko.j":"Cantora e compositora","m.lumiko":"Compõe a partir da natureza e da memória dos lugares. Integrante do Dcloud.",
+    "m.sanericci.j":"DJ, som ao vivo, sound design","m.sanericci":"Mais de 25 anos de som em campo: DJ de clube e lounge, seleção e produção de rádio, som ao vivo, DJ móvel. Integrante do Dcloud. À frente do sanericci cafe.",
+    "yt.h":"O lugar, tal como foi.",
+    "yt.p":"No YouTube: registros de DJ sets e shows dos nossos eventos, entrevistas com artistas que atuam em Kumano e colaborações com nossos integrantes.",
+    "yt.cta":"Ver o canal",
+    "sup.h":"Se você quiser nos apoiar",
+    "sup.p":"Em Kumano criamos lugares onde se encontram as pessoas, a música, a comida e a arte. Para continuar, procuramos patrocinadores dispostos a nos apoiar.",
+    "sup.1":"Organizar um evento conosco","sup.2":"Enviar produtos e participar do episódio","sup.3":"Emprestar-nos um espaço","sup.4":"Patrocinar um evento",
+    "sup.note":"“Me conte mais” já é um ótimo começo.",
+    "contact.h":"Contato",
+    "contact.p":"Uma mensagem no Instagram ou um comentário no YouTube."
+  }
+};
+
+(function(){
+  const nodes = Array.from(document.querySelectorAll('[data-i]'));
+  nodes.forEach(function(el){ T.ja[el.dataset.i] = el.innerHTML; });
+
+  const buttons = Array.from(document.querySelectorAll('.langs button'));
+
+  function setLang(l){
+    if(!T[l]) l = 'ja';
+    const dict = T[l];
+    nodes.forEach(function(el){
+      const v = dict[el.dataset.i];
+      if(v !== undefined) el.innerHTML = v;
+    });
+    document.documentElement.lang = l;
+    document.body.classList.toggle('lang-ja', l === 'ja');
+    buttons.forEach(function(b){ b.setAttribute('aria-current', b.dataset.l === l ? 'true' : 'false'); });
+    try{ localStorage.setItem('kg-lang', l); }catch(e){}
+  }
+
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.l); });
+  });
+
+  let start = null;
+  try{ start = localStorage.getItem('kg-lang'); }catch(e){}
+  if(!start){
+    const n = (navigator.language || 'ja').slice(0,2).toLowerCase();
+    start = T[n] ? n : 'ja';
+  }
+  document.body.classList.add('lang-ja');
+  if(start !== 'ja') setLang(start);
+})();
+</script>
+</body>
+</html>
