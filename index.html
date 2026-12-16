@@ -23,14 +23,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Zen+Old+Mincho:wght@400;500&family=Noto+Sans+JP:wght@200;300;400&display=swap">
 <style>
   :root{
-    --ground:#0e1114;
-    --ground-2:#141820;
-    --cream:#e9e6dd;
-    --soft:#8d887e;
-    --rule:rgba(233,230,221,.14);
-    --moss:#8aa37c;
-    --gold:#c9a24a;
-    --shu:#c0452e;
+    /* 背景は生成り。--cream は「本文の文字色」という意味で使っている（名前は従来のまま） */
+    --ground:#f3f0e9;
+    --ground-2:#e9e5db;
+    --cream:#22262a;
+    --soft:#6d6960;
+    --rule:rgba(34,38,42,.16);
+    --moss:#5d7450;
+    --gold:#9a7723;
+    --shu:#a93a25;
 
     --mincho:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Noto Serif JP",serif;
     --sans:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
@@ -54,8 +55,10 @@
 
   /* ---------- top bar ---------- */
   /* ---------- hero ---------- */
+  /* 写真の上に重なる段は、文字を明るいままにする */
+  .hero,.band{--cream:#efece4;--soft:#cfcabd;--gold:#c9a24a;color:#efece4;}
   .hero{position:relative;isolation:isolate;height:100vh;height:100svh;min-height:540px;}
-  .hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;opacity:.5;}
+  .hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;opacity:.78;}
   .hero .toplang{position:absolute;top:0;left:0;right:0;z-index:3;padding-top:22px;}
   .hero .toplang .wrap{display:flex;justify-content:flex-end;}
   .langs{display:flex;gap:13px;}
@@ -72,7 +75,9 @@
   }
   .hero .veil{
     position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(14,17,20,.55) 0%,rgba(14,17,20,.22) 40%,rgba(14,17,20,.95) 100%);
+    background:
+      linear-gradient(90deg,rgba(14,17,20,.55) 0%,rgba(14,17,20,.26) 50%,rgba(14,17,20,0) 80%),
+      linear-gradient(180deg,rgba(14,17,20,.40) 0%,rgba(14,17,20,.10) 38%,rgba(14,17,20,.86) 100%);
   }
   .hero .inner{position:absolute;inset:0;display:flex;align-items:center;}
   .hero .inner > .wrap{width:100%;}
@@ -133,9 +138,9 @@
 
   /* ---------- 引用の帯 ---------- */
   .band{position:relative;isolation:isolate;border-top:1px solid var(--rule);}
-  .band img.bg{width:100%;height:clamp(320px,50vh,440px);object-fit:cover;opacity:.55;filter:brightness(.72) saturate(.9);}
+  .band img.bg{width:100%;height:clamp(320px,50vh,440px);object-fit:cover;opacity:.82;filter:brightness(.95) saturate(1);}
   .band::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(ellipse 62% 78% at 50% 50%, rgba(14,17,20,.90) 0%, rgba(14,17,20,.62) 48%, rgba(14,17,20,.28) 100%);}
+    background:radial-gradient(ellipse 66% 82% at 50% 50%, rgba(14,17,20,.80) 0%, rgba(14,17,20,.50) 50%, rgba(14,17,20,.16) 100%);}
   .band .inner{
     position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
     align-items:center;justify-content:center;text-align:center;padding:26px;
@@ -162,7 +167,7 @@
 
   /* ---------- ボタン ---------- */
   .cta{
-    display:inline-block;margin-top:30px;border:1px solid var(--rule);
+    display:inline-block;margin-top:30px;border:1px solid rgba(34,38,42,.34);
     padding:13px 30px;font-size:.85rem;letter-spacing:.16em;text-decoration:none;
   }
   .cta:hover{border-color:var(--gold);color:var(--gold);}
@@ -193,7 +198,7 @@
 
   footer{border-top:1px solid var(--rule);padding-block:42px 58px;}
   footer .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
-  footer img{width:36px;height:36px;opacity:.85;}
+  footer img{width:36px;height:36px;opacity:.55;filter:invert(1);}
   footer p{margin:0;font-size:.74rem;letter-spacing:.14em;color:var(--soft);line-height:2.1;}
 </style>
 </head>
